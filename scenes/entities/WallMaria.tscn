@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bgv3x6i7dsyfh"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k2ddb"]
+albedo_color = Color(0.47058824, 0.4509804, 0.43137255, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_36kyf"]
+albedo_color = Color(0.47058824, 0.4509804, 0.43137255, 1)
+roughness = 0.9
+
+[node name="WallMaria" type="Node3D" unique_id=1070123994]
+
+[node name="WallCombiner" type="CSGCombiner3D" parent="." unique_id=1835189315]
+use_collision = true
+
+[node name="OuterWall" type="CSGCylinder3D" parent="WallCombiner" unique_id=760991770]
+radius = 620.0
+height = 120.0
+sides = 64
+material = SubResource("StandardMaterial3D_k2ddb")
+
+[node name="InnerHollow" type="CSGCylinder3D" parent="WallCombiner" unique_id=643368496]
+operation = 2
+radius = 600.0
+height = 122.0
+sides = 64
+material = SubResource("StandardMaterial3D_36kyf")
+
+[node name="Gate" type="CSGBox3D" parent="WallCombiner" unique_id=669927233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 610, -45, 0)
+operation = 2
+size = Vector3(25, 30, 50)
