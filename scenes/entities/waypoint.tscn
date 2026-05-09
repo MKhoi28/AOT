@@ -1,11 +1,21 @@
 [gd_scene format=3 uid="uid://dyokpl1aq2a8f"]
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_g5qhb"]
+radius = 5.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_h1hgc"]
+top_radius = 1.0
+bottom_radius = 1.0
+height = 4.0
+
 [node name="Waypoint" type="Node3D" unique_id=1818859819]
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1063960261]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=906467719]
+shape = SubResource("SphereShape3D_g5qhb")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=954738466]
+mesh = SubResource("CylinderMesh_h1hgc")
 
 [node name="Label3D" type="Label3D" parent="." unique_id=1725747743]
