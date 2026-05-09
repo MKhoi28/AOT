@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://drbcx0584osrt"]
+
+[ext_resource type="Script" uid="uid://skqp3rlfcotp" path="res://scripts/player/placeholder_player.gd" id="1_mh8h8"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_mh8h8"]
+height = 1.8
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ri83e"]
+height = 1.8
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=1489653893]
+script = ExtResource("1_mh8h8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=541151821]
+shape = SubResource("CapsuleShape3D_mh8h8")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1558295228]
+mesh = SubResource("CapsuleMesh_ri83e")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1170831523]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.87850463, 0)

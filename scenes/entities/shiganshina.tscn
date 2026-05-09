@@ -1,0 +1,153 @@
+[gd_scene format=3 uid="uid://c6u6fcjr1jud8"]
+
+[ext_resource type="PackedScene" uid="uid://dfxb7aobejeyi" path="res://scenes/entities/wall_segment.tscn" id="1_weyx8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k2ddb"]
+albedo_color = Color(0.47058824, 0.4509804, 0.43137255, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_36kyf"]
+albedo_color = Color(0.47058824, 0.4509804, 0.43137255, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r7qre"]
+albedo_color = Color(0.25882354, 1, 1, 1)
+
+[node name="WallMaria" type="Node3D" unique_id=1070123994]
+
+[node name="WallCombiner" type="CSGCombiner3D" parent="." unique_id=1835189315]
+use_collision = true
+
+[node name="OuterWall" type="CSGCylinder3D" parent="WallCombiner" unique_id=760991770]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.70495605, 0.31985474, 0.5409546)
+visible = false
+radius = 620.0
+height = 120.0
+sides = 64
+material = SubResource("StandardMaterial3D_k2ddb")
+
+[node name="InnerHollow" type="CSGCylinder3D" parent="WallCombiner" unique_id=643368496]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75231934, 0.00076293945, -0.48394775)
+operation = 2
+radius = 600.0
+height = 122.0
+sides = 64
+material = SubResource("StandardMaterial3D_36kyf")
+
+[node name="Gate" type="CSGBox3D" parent="WallCombiner" unique_id=669927233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 610, -45, 0)
+operation = 2
+size = Vector3(25, 30, 50)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="WallCombiner" unique_id=503770003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09109497, -0.038848877, -0.2218628)
+visible = false
+radius = 580.0
+height = 120.0
+sides = 64
+material = SubResource("StandardMaterial3D_r7qre")
+
+[node name="Segment_1" parent="." unique_id=1614313987 instance=ExtResource("1_weyx8")]
+transform = Transform3D(-0.3140422, 0, -0.94940895, 0, 1, 0, 0.94940895, 0, -0.3140422, 612.4725, 0.0032348633, 180.43901)
+
+[node name="Segment_2" parent="." unique_id=639713361 instance=ExtResource("1_weyx8")]
+transform = Transform3D(-0.38960627, 0, -0.92098165, 0, 1, 0, 0.92098165, 0, -0.38960627, 599.2367, 0, 226.84665)
+
+[node name="Segment_3" parent="." unique_id=800627688 instance=ExtResource("1_weyx8")]
+transform = Transform3D(-0.46010688, 0, -0.8878639, 0, 1, 0, 0.8878639, 0, -0.46010688, 581.9308, 0, 271.25626)
+
+[node name="Segment_4" parent="." unique_id=1638713473 instance=ExtResource("1_weyx8")]
+transform = Transform3D(-0.4531351, 0, -0.8914419, 0, 1, 0, 0.8914419, 0, -0.4531351, 559.81354, 0, 309.75388)
+
+[node name="Segment_5" parent="." unique_id=126745916 instance=ExtResource("1_weyx8")]
+transform = Transform3D(-0.52869034, 0, -0.8488149, 0, 1, 0, 0.8488149, 0, -0.52869034, 539.422, 0, 348.957)
+
+[node name="Segment_6" parent="." unique_id=171838984 instance=ExtResource("1_weyx8")]
+transform = Transform3D(-0.5875437, 0.0011762455, -0.80919164, 0.002882709, 0.99999577, -0.000639499, 0.8091873, -0.0027083976, -0.58754456, 515.277, 0.2653718, 388.9748)
+
+[node name="Segment_7" parent="." unique_id=393053297 instance=ExtResource("1_weyx8")]
+transform = Transform3D(-0.6643684, 0.0011762461, -0.7474043, 0.0028057285, 0.99999577, -0.0009202474, 0.74739987, -0.002708397, -0.66436887, 489.62363, 0.38833174, 423.23297)
+
+[node name="Segment_8" parent="." unique_id=604345207 instance=ExtResource("1_weyx8")]
+transform = Transform3D(-0.7157425, -0.011718448, -0.6982659, -0.01597786, 0.9998724, -0.00040230295, 0.69818133, 0.010868852, -0.7158384, 460.1395, -0.86481035, 455.4301)
+
+[node name="Segment_9" parent="." unique_id=1803735519 instance=ExtResource("1_weyx8")]
+transform = Transform3D(-0.7646726, 0.0011762466, -0.6444178, 0.0026447822, 0.99999577, -0.0013130473, 0.6444134, -0.0027083966, -0.76467234, 425.79886, 0.63605595, 486.97903)
+
+[node name="Segment_10" parent="." unique_id=1891468050 instance=ExtResource("1_weyx8")]
+transform = Transform3D(-0.8507916, 0.0011762466, -0.525502, 0.0024240073, 0.99999577, -0.0016861653, 0.5254978, -0.0027083964, -0.8507907, 350.0213, 0.87537974, 542.4324)
+
+[node name="Segment_11" parent="." unique_id=350534624 instance=ExtResource("1_weyx8")]
+transform = Transform3D(-0.8541491, 0.0011762466, -0.52002686, 0.002413127, 0.99999565, -0.0017016988, 0.5200226, -0.0027083955, -0.85414827, 387.9469, 0.7646738, 518.0285)
+
+[node name="Segment_12" parent="." unique_id=662680456 instance=ExtResource("1_weyx8")]
+transform = Transform3D(-0.90377533, 0.001176247, -0.42800558, 0.002222269, 0.99999565, -0.0019443453, 0.42800134, -0.0027083948, -0.90377414, 310.12503, 0.9899768, 567.4171)
+
+[node name="Segment_13" parent="." unique_id=1322093034 instance=ExtResource("1_weyx8")]
+transform = Transform3D(-0.91526127, 0.001176247, -0.40285933, 0.0021676733, 0.99999565, -0.0020050309, 0.40285516, -0.002708394, -0.9152599, 268.7816, 1.093803, 587.7966)
+
+[node name="Segment_14" parent="." unique_id=382820032 instance=ExtResource("1_weyx8")]
+transform = Transform3D(-0.9586499, 0.0011762469, -0.2845854, 0.0018983758, 0.99999565, -0.0022616638, 0.2845814, -0.0027083936, -0.9586482, 225.13696, 1.2824799, 606.3994)
+
+[node name="Segment_15" parent="." unique_id=65647055 instance=ExtResource("1_weyx8")]
+transform = Transform3D(-0.97604513, 0.0011762418, -0.21756518, 0.00173732, 0.9999957, -0.0023876014, 0.2175614, -0.0027083922, -0.97604305, 181.28246, 1.2877727, 621.4137)
+
+[node name="Segment_16" parent="." unique_id=1244326361 instance=ExtResource("1_weyx8")]
+transform = Transform3D(-0.989748, 0.0011762418, -0.14282012, 0.0015509987, 0.9999957, -0.0025126322, 0.14281648, -0.0027083922, -0.98974556, 131.19746, 1.3734267, 631.28735)
+
+[node name="Segment_17" parent="." unique_id=521759457 instance=ExtResource("1_weyx8")]
+transform = Transform3D(-0.99452484, 0.0011762416, -0.10449495, 0.0014528175, 0.9999957, -0.0025706494, 0.10449139, -0.0027083922, -0.99452215, 86.768456, 1.4438288, 637.98584)
+
+[node name="Segment_64" parent="." unique_id=46637716 instance=ExtResource("1_weyx8")]
+transform = Transform3D(0.9965135, -0.003960577, -0.08333496, 0.0028298227, 0.9999027, -0.013682423, 0.08338141, 0.013398912, 0.9964272, 21.27538, 9.157587, -641.33014)
+
+[node name="Segment_65" parent="." unique_id=1323712629 instance=ExtResource("1_weyx8")]
+transform = Transform3D(0.9929383, -0.0039605764, -0.11856459, 0.0023436176, 0.9999026, -0.013774036, 0.11860798, 0.013398915, 0.9928504, 66.99046, 9.292621, -637.8942)
+
+[node name="Segment_66" parent="." unique_id=817702169 instance=ExtResource("1_weyx8")]
+transform = Transform3D(0.98199266, -0.003960577, -0.18887667, 0.0013581499, 0.9999026, -0.013905829, 0.18891372, 0.013398914, 0.98190194, 110.23677, 9.38066, -631.681)
+
+[node name="Segment_67" parent="." unique_id=1995998028 instance=ExtResource("1_weyx8")]
+transform = Transform3D(0.9318907, -0.003960576, -0.3627169, -0.0011695732, 0.9999026, -0.013922957, 0.36273706, 0.013398915, 0.93179494, 152.25983, 9.424121, -622.5028)
+
+[node name="Segment_68" parent="." unique_id=249920796 instance=ExtResource("1_weyx8")]
+transform = Transform3D(0.9083744, -0.003960576, -0.41813838, -0.0020053026, 0.9999026, -0.0138273435, 0.41815275, 0.013398914, 0.9082776, 195.97339, 9.432931, -610.2389)
+
+[node name="Segment_69" parent="." unique_id=2002320923 instance=ExtResource("1_weyx8")]
+transform = Transform3D(0.86510605, -0.0044540693, -0.5015685, -0.0027943673, 0.9999025, -0.013699115, 0.50158095, 0.01325277, 0.8650089, 238.60393, 9.410834, -595.91156)
+
+[node name="Segment_70" parent="." unique_id=181602212 instance=ExtResource("1_weyx8")]
+transform = Transform3D(0.83066344, -0.0044540693, -0.5567563, -0.003679171, 0.9999025, -0.013488438, 0.55676246, 0.01325277, 0.8305658, 279.13174, 9.3493, -577.6481)
+
+[node name="Segment_71" parent="." unique_id=1445141439 instance=ExtResource("1_weyx8")]
+transform = Transform3D(0.79583347, -0.00445407, -0.60549843, -0.004480275, 0.99990255, -0.013243919, 0.6054988, 0.013252769, 0.7957358, 317.30182, 9.242852, -556.7883)
+
+[node name="Segment_72" parent="." unique_id=1392058670 instance=ExtResource("1_weyx8")]
+transform = Transform3D(0.75396657, -0.004454069, -0.65689695, -0.005347926, 0.99990255, -0.01291797, 0.6568909, 0.013252768, 0.753869, 354.26065, 9.1037, -533.8683)
+
+[node name="Segment_73" parent="." unique_id=1428557683 instance=ExtResource("1_weyx8")]
+transform = Transform3D(0.69786865, -0.0044540684, -0.71621126, -0.0063838633, 0.99990255, -0.012438672, 0.71619725, 0.013252768, 0.6977719, 389.89468, 8.942099, -508.41708)
+
+[node name="Segment_74" parent="." unique_id=675938633 instance=ExtResource("1_weyx8")]
+transform = Transform3D(0.6614729, -0.0044540684, -0.74995506, -0.006993168, 0.99990255, -0.012106605, 0.74993634, 0.013252768, 0.6613771, 423.58594, 8.769545, -479.53412)
+
+[node name="Segment_75" parent="." unique_id=1607184060 instance=ExtResource("1_weyx8")]
+transform = Transform3D(0.58866596, -0.004454068, -0.8083634, -0.008091518, 0.99990255, -0.011401826, 0.80833584, 0.013252768, 0.58857226, 455.8184, 8.516083, -449.5779)
+
+[node name="Segment_76" parent="." unique_id=1792163919 instance=ExtResource("1_weyx8")]
+transform = Transform3D(0.51514983, -0.004454068, -0.8570878, -0.009064684, 0.9999026, -0.01064452, 0.8570522, 0.013252768, 0.5150592, 485.60187, 8.209358, -416.42624)
+
+[node name="Segment_77" parent="." unique_id=1470246457 instance=ExtResource("1_weyx8")]
+transform = Transform3D(0.46978754, -0.004454068, -0.88276744, -0.009607047, 0.9999026, -0.0101577025, 0.88272715, 0.013252768, 0.46969897, 512.4239, 7.8479805, -380.14627)
+
+[node name="Segment_78" parent="." unique_id=89648853 instance=ExtResource("1_weyx8")]
+transform = Transform3D(0.41179353, -0.004454068, -0.91126543, -0.010243021, 0.99990267, -0.009516029, 0.9112195, 0.013252768, 0.41170785, 536.52325, 7.441991, -341.4155)
+
+[node name="Segment_79" parent="." unique_id=299040982 instance=ExtResource("1_weyx8")]
+transform = Transform3D(0.34234157, -0.0044540674, -0.93956417, -0.010927385, 0.99990267, -0.008721615, 0.93951184, 0.013252768, 0.3422597, 558.59515, 7.0341406, -303.22577)
+
+[node name="Segment_80" parent="." unique_id=752257762 instance=ExtResource("1_weyx8")]
+transform = Transform3D(0.2852976, -0.004454067, -0.95842785, -0.0114314435, 0.99990267, -0.008049624, 0.9583706, 0.013252768, 0.2852191, 577.4785, 6.5959363, -263.8174)
+
+[node name="Segment_81" parent="." unique_id=1761595300 instance=ExtResource("1_weyx8")]
+transform = Transform3D(0.19438319, -0.004454067, -0.98091483, -0.012134369, 0.9999027, -0.0069448864, 0.98085046, 0.013252768, 0.19431055, 594.24304, 6.132004, -223.18001)

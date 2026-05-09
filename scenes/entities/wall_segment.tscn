@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dfxb7aobejeyi"]
+
+[node name="Segment_0" type="Node3D" unique_id=1257522911]
+
+[node name="panel" type="CSGBox3D" parent="." unique_id=1921593840]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9956665, -1.0431061, 36.478508)
+use_collision = true
+size = Vector3(5.7070313, 130.22314, 50)
+metadata/_edit_group_ = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=233724299]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.584034, -8.037886, 35.423088)
+use_collision = true
+size = Vector3(48.115944, 116.27937, 33.524628)

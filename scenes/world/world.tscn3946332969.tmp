@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://beskqtmh1axdp"]
+
+[ext_resource type="PackedScene" uid="uid://bgv3x6i7dsyfh" path="res://scenes/entities/WallMaria.tscn" id="1_dphjl"]
+[ext_resource type="Script" uid="uid://84eamr6pv8yk" path="res://scripts/world/wall_maria.gd" id="2_1fp7r"]
+[ext_resource type="PackedScene" uid="uid://drbcx0584osrt" path="res://scenes/player/placeholder_player.tscn" id="3_6m72w"]
+
+[sub_resource type="Gradient" id="Gradient_4rhad"]
+offsets = PackedFloat32Array(0.2, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_dphjl"]
+noise_type = 2
+frequency = 0.03
+cellular_jitter = 3.0
+cellular_return_type = 0
+domain_warp_enabled = true
+domain_warp_type = 1
+domain_warp_amplitude = 50.0
+domain_warp_fractal_type = 2
+domain_warp_fractal_lacunarity = 1.5
+domain_warp_fractal_gain = 1.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_sl2e5"]
+noise = SubResource("FastNoiseLite_dphjl")
+color_ramp = SubResource("Gradient_4rhad")
+seamless = true
+
+[sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_1fp7r"]
+_shader_parameters = {
+&"bias_distance": 512.0,
+&"blend_sharpness": 0.5,
+&"depth_blur": 0.0,
+&"enable_macro_variation": true,
+&"enable_projection": true,
+&"flat_terrain_normals": false,
+&"macro_variation1": Color(1, 1, 1, 1),
+&"macro_variation2": Color(1, 1, 1, 1),
+&"macro_variation_slope": 0.333,
+&"mipmap_bias": 1.0,
+&"noise1_angle": 0.0,
+&"noise1_offset": Vector2(0.5, 0.5),
+&"noise1_scale": 0.04,
+&"noise2_scale": 0.076,
+&"noise_texture": SubResource("NoiseTexture2D_sl2e5"),
+&"projection_threshold": 0.8
+}
+show_checkered = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6m72w"]
+transparency = 4
+cull_mode = 2
+vertex_color_use_as_albedo = true
+backlight_enabled = true
+backlight = Color(0.5, 0.5, 0.5, 1)
+distance_fade_mode = 1
+distance_fade_min_distance = 128.0
+distance_fade_max_distance = 96.0
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_v5dby"]
+generated_type = 1
+height_offset = 0.5
+material_override = SubResource("StandardMaterial3D_6m72w")
+last_lod = 0
+last_shadow_lod = 0
+lod0_range = 128.0
+
+[sub_resource type="Terrain3DAssets" id="Terrain3DAssets_t5ptc"]
+mesh_list = Array[Terrain3DMeshAsset]([SubResource("Terrain3DMeshAsset_v5dby")])
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4rhad"]
+
+[sub_resource type="Sky" id="Sky_dphjl"]
+sky_material = SubResource("ProceduralSkyMaterial_4rhad")
+
+[sub_resource type="Environment" id="Environment_sl2e5"]
+background_mode = 2
+sky = SubResource("Sky_dphjl")
+ssao_enabled = true
+glow_enabled = true
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_sl2e5"]
+
+[node name="World" type="Node3D" unique_id=1129898455]
+
+[node name="Terrain3D" type="Terrain3D" parent="." unique_id=1109587986]
+data_directory = "res://terrain_data"
+material = SubResource("Terrain3DMaterial_1fp7r")
+assets = SubResource("Terrain3DAssets_t5ptc")
+show_checkered = true
+top_level = true
+metadata/_edit_lock_ = true
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=54859549]
+transform = Transform3D(0.70710677, -0.49999997, 0.49999997, 0, 0.70710677, 0.70710677, -0.70710677, -0.49999997, 0.49999997, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=391887408]
+environment = SubResource("Environment_sl2e5")
+
+[node name="Zones" type="Node3D" parent="." unique_id=597183290]
+
+[node name="ZoneShiganshina" type="Node3D" parent="Zones" unique_id=1891068866]
+
+[node name="WallMaria" parent="Zones/ZoneShiganshina" unique_id=1070123994 instance=ExtResource("1_dphjl")]
+script = ExtResource("2_1fp7r")
+
+[node name="CharacterBody3D" parent="." unique_id=1489653893 instance=ExtResource("3_6m72w")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 60.875122, 604.56915)
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=193297919]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=594717334]
+shape = SubResource("WorldBoundaryShape3D_sl2e5")
