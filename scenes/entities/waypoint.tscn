@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dyokpl1aq2a8f"]
+
+[node name="Waypoint" type="Node3D" unique_id=1818859819]
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1063960261]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=906467719]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=954738466]
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1725747743]

@@ -14,9 +14,17 @@ config/name="AOTGame"
 run/main_scene="uid://beskqtmh1axdp"
 config/features=PackedStringArray("4.6", "Forward Plus")
 
+[autoload]
+
+ZoneManager="*uid://3ekjqfoya4yn"
+
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/terrain_3d/plugin.cfg")
+
+[global_group]
+
+player=""
 
 [input]
 
